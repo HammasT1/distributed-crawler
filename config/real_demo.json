@@ -1,0 +1,13 @@
+{
+  "mode": "openmp",
+  "threads": 2,
+  "seeds": ["https://books.toscrape.com/"],
+  "allowed_domains": ["books.toscrape.com"],
+  "max_depth": 2,
+  "max_pages": 30,
+  "politeness_delay_ms": 1000,
+  "respect_robots": true,
+  "timeout_ms": 15000,
+  "user_agent": "PDC-DistributedCrawler/1.0 (+student course project; polite, low volume)",
+  "output_dir": "output-real"
+}

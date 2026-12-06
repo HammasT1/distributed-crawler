@@ -1,0 +1,13 @@
+# LeakSanitizer suppressions: one-time allocations made INSIDE the MPI runtime
+# (MPI_Init / Finalize, PMIx, hwloc, UCX). None of these frames belong to our
+# code, so leaks in the crawler itself are still reported.
+leak:PMPI_Init_thread
+leak:libmpi.so
+leak:libopen-pal.so
+leak:libpmix.so
+leak:libprrte.so
+leak:libhwloc.so
+leak:libucs.so
+leak:libucp.so
+leak:libevent
+leak:libfabric.so

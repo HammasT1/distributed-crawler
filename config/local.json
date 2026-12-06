@@ -1,0 +1,22 @@
+{
+  "mode": "hybrid",
+  "threads": 4,
+  "seeds": ["http://127.0.0.1:8001/page0.html"],
+  "allowed_domains": [],
+  "max_depth": 100,
+  "max_pages": 100000,
+  "pages_per_round": 128,
+  "user_agent": "PDC-DistributedCrawler/1.0 (+student project)",
+  "respect_robots": true,
+  "politeness_delay_ms": 0,
+  "timeout_ms": 10000,
+  "connect_timeout_ms": 3000,
+  "max_redirects": 5,
+  "fetcher": "curl",
+  "extractor": "gumbo",
+  "visited": "sharded",
+  "visited_shards": 64,
+  "partition": "domain",
+  "output_dir": "output",
+  "log_level": "info"
+}

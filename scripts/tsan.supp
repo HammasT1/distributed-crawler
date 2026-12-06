@@ -1,0 +1,29 @@
+# ThreadSanitizer suppressions.
+#
+# race_top matches only when the TOP stack frame is the given function, i.e.
+# the racy access is made directly by the code of the outlined OpenMP region
+# body (CrawlerNode::crawlRound [clone ._omp_fn.N]). In that frame the only
+# accesses are (a) reads of libgomp's argument block, which the master wrote
+# before GOMP_parallel - the fork edge libgomp provides via uninstrumented
+# futexes, which TSan cannot see and which GCC loads before our acquire in
+# TsanOmpSync - and (b) thread-private variables. Races inside any function
+# called from the region (processUrl, Frontier, visited sets, ...) have a
+# different top frame and are still reported.
+race_top:_omp_fn
+
+# The MPI runtime (OpenMPI/PMIx/UCX progress threads) is not instrumented.
+race:libmpi.so
+race:libopen-pal.so
+race:libpmix.so
+race:libucs.so
+race:libucp.so
+race:libevent
+called_from_lib:libmpi.so
+called_from_lib:libopen-pal.so
+called_from_lib:libpmix.so
+# libevent (used by PMIx/PRRTE inside MPI_Init) re-locks its own mutexes by design.
+mutex:libevent_core
+mutex:libevent_pthreads
+deadlock:libevent_core
+race:libfabric.so
+called_from_lib:libfabric.so

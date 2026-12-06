@@ -1,0 +1,6 @@
+build/
+build-*/
+output*/
+site/
+__pycache__/
+*.pyc

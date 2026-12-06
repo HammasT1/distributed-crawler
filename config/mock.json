@@ -1,0 +1,10 @@
+{
+  "mode": "openmp",
+  "threads": 8,
+  "seeds": ["http://mock0.test/p0.html"],
+  "max_depth": 100,
+  "max_pages": 5000,
+  "fetcher": "mock",
+  "mock": { "pages": 2000, "domains": 8, "links": 8, "latency_min_ms": 20, "latency_max_ms": 80 },
+  "output_dir": "output-mock"
+}
