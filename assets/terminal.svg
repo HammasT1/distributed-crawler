@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="457" viewBox="0 0 980 457" role="img" aria-labelledby="t d">
+<title id="t">Running the crawler</title>
+<desc id="d">A terminal builds the project, generates and serves a synthetic site, then runs a hybrid MPI and OpenMP crawl with 4 ranks and 8 threads; it crawls 600 pages.</desc>
+<rect width="980" height="457" rx="12" fill="#0d1117" stroke="#30363d"/>
+<rect width="980" height="36" rx="12" fill="#161b22"/><rect y="24" width="980" height="12" fill="#161b22"/>
+<circle cx="22" cy="18" r="6" fill="#ff5f57"/><circle cx="42" cy="18" r="6" fill="#febc2e"/><circle cx="62" cy="18" r="6" fill="#28c840"/>
+<text x="490.0" y="23" font-size="13" fill="#6e7681" text-anchor="middle" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif">bash — distributed-crawler</text>
+<g font-family="'JetBrains Mono', 'Fira Code', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13">
+<g><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.96;1" dur="24.0s" repeatCount="indefinite"/>
+<clipPath id="c0"><rect x="18" y="47" height="21" width="0"><animate attributeName="width" values="0;0;257;257" keyTimes="0;0.0250;0.0746;1" dur="24.0s" repeatCount="indefinite"/></rect></clipPath>
+<text x="20" y="62" fill="#e6edf3" clip-path="url(#c0)"><tspan fill="#3fb950" font-weight="700">$ </tspan>module load mpi/openmpi-x86_64</text>
+<clipPath id="c1"><rect x="18" y="68" height="21" width="0"><animate attributeName="width" values="0;0;587;587" keyTimes="0;0.0850;0.1767;1" dur="24.0s" repeatCount="indefinite"/></rect></clipPath>
+<text x="20" y="83" fill="#e6edf3" clip-path="url(#c1)"><tspan fill="#3fb950" font-weight="700">$ </tspan>cmake -S . -B build -DCMAKE_BUILD_TYPE=Release &amp;&amp; cmake --build build -j</text>
+<text x="20" y="104" fill="#9da7b3" opacity="0">[100%] Built target crawler<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.1871;0.1911;1" dur="24.0s" repeatCount="indefinite"/></text>
+<clipPath id="c3"><rect x="18" y="110" height="21" width="0"><animate attributeName="width" values="0;0;493;493" keyTimes="0;0.1921;0.2767;1" dur="24.0s" repeatCount="indefinite"/></rect></clipPath>
+<text x="20" y="125" fill="#e6edf3" clip-path="url(#c3)"><tspan fill="#3fb950" font-weight="700">$ </tspan>python3 tools/gen_site.py --pages 600 --domains 8 --out site</text>
+<text x="20" y="146" fill="#9da7b3" opacity="0">generated 600 pages on 8 domains in 'site' (domain sizes min/max = 75/75, 5399 content links)<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.2871;0.2911;1" dur="24.0s" repeatCount="indefinite"/></text>
+<clipPath id="c5"><rect x="18" y="152" height="21" width="0"><animate attributeName="width" values="0;0;304;304" keyTimes="0;0.2921;0.3487;1" dur="24.0s" repeatCount="indefinite"/></rect></clipPath>
+<text x="20" y="167" fill="#e6edf3" clip-path="url(#c5)"><tspan fill="#3fb950" font-weight="700">$ </tspan>python3 tools/serve.py --site site &amp;</text>
+<text x="20" y="188" fill="#9da7b3" opacity="0">serving 8 domains on ports 8001-8008 with latency 50.0-200.0 ms<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.3591;0.3631;1" dur="24.0s" repeatCount="indefinite"/></text>
+<clipPath id="c7"><rect x="18" y="194" height="21" width="0"><animate attributeName="width" values="0;0;587;587" keyTimes="0;0.3641;0.4557;1" dur="24.0s" repeatCount="indefinite"/></rect></clipPath>
+<text x="20" y="209" fill="#e6edf3" clip-path="url(#c7)"><tspan fill="#3fb950" font-weight="700">$ </tspan>mpirun -np 4 ./build/crawler --mode hybrid --threads 8 --max-depth 100 \</text>
+<clipPath id="c8"><rect x="18" y="215" height="21" width="0"><animate attributeName="width" values="0;0;359;359" keyTimes="0;0.4662;0.5332;1" dur="24.0s" repeatCount="indefinite"/></rect></clipPath>
+<text x="20" y="230" fill="#e6edf3" clip-path="url(#c8)">      --seed http://127.0.0.1:8001/page0.html</text>
+<text x="20" y="251" fill="#00a888" font-weight="700" opacity="0">=== Crawl summary: mode=hybrid ranks=4 threads/rank=8 ===<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.6062;0.6102;1" dur="24.0s" repeatCount="indefinite"/></text>
+<text x="20" y="272" fill="#6e7681" opacity="0">rank    pages       ok  errors  robots      sent      recv    busy_s    idle_s    sync_s<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.6187;0.6227;1" dur="24.0s" repeatCount="indefinite"/></text>
+<text x="20" y="293" fill="#9da7b3" opacity="0">   0      250      225       7       2       296       271     34.58      2.30      4.28<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.6237;0.6277;1" dur="24.0s" repeatCount="indefinite"/></text>
+<text x="20" y="314" fill="#9da7b3" opacity="0">   1      336      300      11       2       260       339     44.43      2.97      2.97<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.6287;0.6327;1" dur="24.0s" repeatCount="indefinite"/></text>
+<text x="20" y="335" fill="#9da7b3" opacity="0">   2       83       75       3       0       159       105     13.22      1.39      7.07<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.6337;0.6377;1" dur="24.0s" repeatCount="indefinite"/></text>
+<text x="20" y="356" fill="#9da7b3" opacity="0">   3        0        0       0       0         0         0      0.00      0.01      8.89<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.6387;0.6427;1" dur="24.0s" repeatCount="indefinite"/></text>
+<text x="20" y="377" fill="#3fb950" font-weight="700" opacity="0">total: 669 pages (600 ok) in 8.899 s = 75.2 pages/s | 1.45 MB downloaded<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.6437;0.6477;1" dur="24.0s" repeatCount="indefinite"/></text>
+<text x="20" y="398" fill="#d28e05" font-weight="700" opacity="0">comm : 715 URLs in 11 batches (29.2 KB) over 3 rounds | load imbalance (max/mean) 2.009<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.6487;0.6527;1" dur="24.0s" repeatCount="indefinite"/></text>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.6662;0.6702;1" dur="24.0s" repeatCount="indefinite"/><text x="20" y="419" fill="#3fb950" font-weight="700">$ </text><rect x="36" y="407" width="8" height="15" fill="#e6edf3"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect></g>
+</g>
+</g>
+</svg>
